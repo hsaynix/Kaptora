@@ -34,17 +34,19 @@ export interface FaqItem {
   answer: string;
 }
 
+const assetUrl = (filePath: string) => `${import.meta.env.BASE_URL}${filePath}`;
+
 export const KAPTORA_ASSETS = {
-  logoMark: '/assets/aistudio/1798154457625_12be1948.png',
-  splashPoster: '/assets/aistudio/file_000000002d1891f48e7a9a0230111dd1_8adcb225.png',
-  recordScreen: '/assets/aistudio/1798209274121_e9eeabae.jpg',
-  libraryScreen: '/assets/aistudio/1798209278236_7a1e494e.jpg',
-  settingsScreen: '/assets/aistudio/1798209284948_63072548.jpg',
-  privacyScreen: '/assets/aistudio/1798209290909_18310053.jpg',
-  onboardingCapture: '/assets/aistudio/1798209297492_bb13c2d2.jpg',
-  onboardingFloating: '/assets/aistudio/1798209302655_d66cbb12.jpg',
-  onboardingTrim: '/assets/aistudio/1798209307716_6b44bfc2.jpg',
-  splashPhone: '/assets/aistudio/1798209313518_c6ab7e45.jpg',
+  logoMark: assetUrl('assets/aistudio/1798154457625_12be1948.png'),
+  splashPoster: assetUrl('assets/aistudio/file_000000002d1891f48e7a9a0230111dd1_8adcb225.png'),
+  recordScreen: assetUrl('assets/aistudio/1798209274121_e9eeabae.jpg'),
+  libraryScreen: assetUrl('assets/aistudio/1798209278236_7a1e494e.jpg'),
+  settingsScreen: assetUrl('assets/aistudio/1798209284948_63072548.jpg'),
+  privacyScreen: assetUrl('assets/aistudio/1798209290909_18310053.jpg'),
+  onboardingCapture: assetUrl('assets/aistudio/1798209297492_bb13c2d2.jpg'),
+  onboardingFloating: assetUrl('assets/aistudio/1798209302655_d66cbb12.jpg'),
+  onboardingTrim: assetUrl('assets/aistudio/1798209307716_6b44bfc2.jpg'),
+  splashPhone: assetUrl('assets/aistudio/1798209313518_c6ab7e45.jpg'),
 } as const;
 
 export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.kaptora.recorder';

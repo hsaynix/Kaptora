@@ -107,7 +107,7 @@ export function PrivacyPolicyPage({
                 <span>{t.footer.terms}</span>
               </button>
               <a
-                href="/assets/aistudio/PRIVACY_POLICY_9a5e1093.html"
+                href={`${import.meta.env.BASE_URL}assets/aistudio/PRIVACY_POLICY_9a5e1093.html`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-xs font-semibold text-[#172554] border border-[#172554]/12 transition-colors hover:border-[#2563EB]/40 hover:text-[#2563EB] whitespace-nowrap"
