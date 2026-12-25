@@ -42,7 +42,7 @@ export function SmoothScrollProvider({ children, paused = false }: SmoothScrollP
       const anchor = target?.closest('a[href^="#"]') as HTMLAnchorElement | null;
       if (!anchor) return;
       const href = anchor.getAttribute('href');
-      if (!href || href === '#') return;
+      if (!href || !/^#[A-Za-z][\w-]*$/.test(href)) return;
       const el = document.querySelector(href) as HTMLElement | null;
       if (!el) return;
       event.preventDefault();

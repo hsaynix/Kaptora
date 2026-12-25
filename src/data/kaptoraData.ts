@@ -38,7 +38,7 @@ const assetUrl = (filePath: string) => `${import.meta.env.BASE_URL}${filePath}`;
 
 export const KAPTORA_ASSETS = {
   logoMark: assetUrl('assets/aistudio/1798154457625_12be1948.png'),
-  splashPoster: assetUrl('assets/aistudio/file_000000002d1891f48e7a9a0230111dd1_8adcb225.png'),
+  splashPoster: assetUrl('assets/aistudio/splash-poster.jpg'),
   recordScreen: assetUrl('assets/aistudio/1798209274121_e9eeabae.jpg'),
   libraryScreen: assetUrl('assets/aistudio/1798209278236_7a1e494e.jpg'),
   settingsScreen: assetUrl('assets/aistudio/1798209284948_63072548.jpg'),

@@ -30,8 +30,52 @@ export function InfoModals({ activeModal, onClose, onSwitchModal }: InfoModalsPr
   const [errors, setErrors] = useState<{ email?: string; message?: string }>({});
   const [submitted, setSubmitted] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedMessage, setCopiedMessage] = useState(false);
+  const [notifyEmail, setNotifyEmail] = useState('');
+  const [notifyError, setNotifyError] = useState('');
 
   const selectedTopic = t.modals.topics[topicIndex] ?? t.modals.topics[0];
+
+  const supportSubject = `[Kaptora] ${selectedTopic}`;
+  const supportBodyText = [
+    name.trim() ? `Name: ${name.trim()}` : null,
+    email.trim() ? `Reply-to: ${email.trim()}` : null,
+    `Topic: ${selectedTopic}`,
+    '',
+    message.trim(),
+  ]
+    .filter((line): line is string => line !== null)
+    .join('\n');
+
+  const supportMailtoHref = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(
+    supportSubject,
+  )}&body=${encodeURIComponent(supportBodyText)}`;
+
+  const handleCopyMessage = async () => {
+    try {
+      await navigator.clipboard.writeText(`${supportSubject}\n\n${supportBodyText}`);
+      setCopiedMessage(true);
+      setTimeout(() => setCopiedMessage(false), 2000);
+    } catch {
+      setCopiedMessage(false);
+    }
+  };
+
+  const handleNotifySubmit = (event: FormEvent) => {
+    event.preventDefault();
+    const trimmed = notifyEmail.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+      setNotifyError(t.modals.notifyError);
+      return;
+    }
+    setNotifyError('');
+    const href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(
+      '[Kaptora] Google Play Launch Alert',
+    )}&body=${encodeURIComponent(
+      `Please notify me when Kaptora launches on Google Play.\n\nMy email: ${trimmed}`,
+    )}`;
+    window.location.href = href;
+  };
 
   useEffect(() => {
     if (activeModal === 'none') return;
@@ -209,24 +253,54 @@ export function InfoModals({ activeModal, onClose, onSwitchModal }: InfoModalsPr
                     </p>
                   </div>
 
-                  <div className="space-y-3 pt-1">
+                  <form onSubmit={handleNotifySubmit} className="space-y-2.5 pt-1" noValidate>
+                    <div className="flex flex-col gap-2 sm:flex-row">
+                      <input
+                        dir="ltr"
+                        type="email"
+                        value={notifyEmail}
+                        onChange={(e) => {
+                          setNotifyEmail(e.target.value);
+                          if (notifyError) setNotifyError('');
+                        }}
+                        placeholder={t.modals.notifyPlaceholder}
+                        className={`flex-1 rounded-xl border bg-white px-3.5 py-3 text-sm text-[#172554] placeholder:text-[#172554]/42 focus:outline-none focus:ring-2 ${
+                          notifyError
+                            ? 'border-[#F43F5E] focus:ring-[#F43F5E]/20'
+                            : 'border-[#172554]/15 focus:border-[#2563EB] focus:ring-[#2563EB]/20'
+                        }`}
+                      />
+                      <button
+                        type="submit"
+                        className="cta-sheen inline-flex items-center justify-center gap-2 rounded-xl kaptora-gradient px-5 py-3 text-sm font-bold text-white whitespace-nowrap shrink-0"
+                      >
+                        <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        <span>{t.modals.notifyBtn}</span>
+                      </button>
+                    </div>
+                    {notifyError && (
+                      <p className="text-xs font-medium text-[#F43F5E]">{notifyError}</p>
+                    )}
+                  </form>
+
+                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                     <button
                       type="button"
                       onClick={() => onSwitchModal('support')}
-                      className="cta-sheen inline-flex w-full items-center justify-center gap-2.5 rounded-2xl kaptora-gradient kaptora-gradient-hover px-6 py-4 text-base font-bold text-white"
+                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#F7F9FF] px-4 py-3 text-xs font-semibold text-[#172554] border border-[#172554]/10 hover:border-[#2563EB]/40 hover:text-[#2563EB]"
                     >
-                      <Mail className="h-4 w-4" aria-hidden="true" />
+                      <Mail className="h-3.5 w-3.5 text-[#2563EB]" aria-hidden="true" />
                       <span>{t.modals.contactLaunch}</span>
                     </button>
                     <a
                       href={DEVELOPER_INFO.portfolioUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-[#172554]/12 bg-white px-6 py-3.5 text-sm font-semibold text-[#172554] transition-colors hover:border-[#2563EB]/40 hover:text-[#2563EB]"
+                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#172554]/12 bg-white px-4 py-3 text-xs font-semibold text-[#172554] transition-colors hover:border-[#2563EB]/40 hover:text-[#2563EB]"
                     >
-                      <Globe className="h-4 w-4 text-[#7029E8]" aria-hidden="true" />
+                      <Globe className="h-3.5 w-3.5 text-[#7029E8]" aria-hidden="true" />
                       <span>{t.modals.visitPortfolio}</span>
-                      <ExternalLink className="h-3.5 w-3.5 opacity-75" aria-hidden="true" />
+                      <ExternalLink className="h-3 w-3 opacity-75" aria-hidden="true" />
                     </a>
                   </div>
                 </div>
@@ -252,18 +326,45 @@ export function InfoModals({ activeModal, onClose, onSwitchModal }: InfoModalsPr
                           {' '}({selectedTopic}).
                         </p>
                       </div>
+                      <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                        <a
+                          href={supportMailtoHref}
+                          className="cta-sheen inline-flex items-center gap-2 rounded-xl kaptora-gradient px-5 py-2.5 text-sm font-bold text-white"
+                        >
+                          <Mail className="h-4 w-4" aria-hidden="true" />
+                          <span>{t.modals.openEmailApp}</span>
+                        </a>
+                        <button
+                          type="button"
+                          onClick={handleCopyMessage}
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-[#172554] border border-[#172554]/12 hover:border-[#2563EB]/40"
+                        >
+                          {copiedMessage ? (
+                            <>
+                              <Check className="h-4 w-4 text-[#0891B2]" aria-hidden="true" />
+                              <span>{t.modals.messageCopied}</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="h-4 w-4" aria-hidden="true" />
+                              <span>{t.modals.copyMessage}</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
                       <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
                         <button
                           type="button"
                           onClick={resetSupportForm}
-                          className="rounded-xl bg-[#F7F9FF] px-5 py-2.5 text-sm font-semibold text-[#172554] border border-[#172554]/10 hover:bg-white"
+                          className="text-xs font-semibold text-[#2563EB] hover:text-[#7029E8]"
                         >
                           {t.modals.sendAnother}
                         </button>
+                        <span className="text-[#172554]/25" aria-hidden="true">·</span>
                         <button
                           type="button"
                           onClick={onClose}
-                          className="rounded-xl kaptora-gradient px-5 py-2.5 text-sm font-semibold text-white"
+                          className="text-xs font-semibold text-[#172554]/65 hover:text-[#172554]"
                         >
                           {t.modals.done}
                         </button>
