@@ -1,0 +1,6 @@
+{
+  "name": "Kaptora — Studio Screen Recorder",
+  "description": "Capture. Create. Share. Record crisp 1080p 60fps video with live drawing annotations, facecam, and on-device privacy on Android.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
