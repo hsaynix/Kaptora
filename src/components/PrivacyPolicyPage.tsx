@@ -92,8 +92,8 @@ export function PrivacyPolicyPage({
               <ShieldCheck className="mt-0.5 h-5 w-5 text-[#2563EB] shrink-0" aria-hidden="true" />
               <p className="text-sm font-medium text-[#172554]">
                 {isAr
-                  ? 'جميع تسجيلات الشاشة واللقطات والإشارات المرجعية والتفضيلات تُحفظ محلياً على جهازك فقط.'
-                  : 'All screen recordings, screenshots, bookmarks, and preferences stay strictly on your device.'}
+                  ? 'تبقى تسجيلاتك ولقطاتك على جهازك. وقد يعالج Google AdMob بعض بيانات الجهاز والتفاعل لعرض الإعلانات وقياسها.'
+                  : 'Your recordings and screenshots stay on your device. Google AdMob may process certain device and interaction data to serve and measure ads.'}
               </p>
             </div>
 
@@ -132,15 +132,58 @@ export function PrivacyPolicyPage({
               2. Data Collection &amp; Sharing
             </h2>
             <p>
-              Kaptora does <strong>not</strong> collect, transmit, sell, or share any personal data.
-              The app contains <strong>no</strong> advertising SDKs, <strong>no</strong> user
-              accounts, and <strong>no</strong> third-party analytics or tracking tools.
+              Kaptora does not operate user accounts or servers that receive your recordings,
+              screenshots, microphone audio, camera footage, or imported media. These files and
+              your local library information are stored on your device. However, Kaptora displays
+              advertisements using the Google Mobile Ads (AdMob) SDK. Google may collect and share
+              certain information from the app and device as described in Section 3 below.
+            </p>
+          </section>
+
+          <section className="space-y-2" dir="ltr">
+            <h2 className="text-xl font-bold tracking-tight text-[#172554]">
+              3. Advertising, Google Mobile Ads &amp; Data Sharing
+            </h2>
+            <p>
+              Kaptora uses Google Mobile Ads (AdMob) to display banner advertisements. When ads
+              are requested or displayed, the Google Mobile Ads SDK may automatically collect and
+              share information such as your device IP address (which may be used to estimate
+              approximate/general location), app interactions (including app launches, taps, and
+              ad views), diagnostic and performance information, and device or advertising
+              identifiers (such as the Android Advertising ID and App Set ID).
+            </p>
+            <p>
+              Google and its advertising partners may use this information for advertising,
+              ad delivery and measurement, analytics, fraud prevention, and security. Google
+              states that data collected by the Mobile Ads SDK is encrypted in transit using TLS.
+              The availability of personalized ads and the data used may depend on your region,
+              device settings, consent choices, and the SDK configuration used in the released app.
+            </p>
+            <p>
+              You can reset or delete your Android Advertising ID, or adjust advertising privacy
+              controls, in your Android device settings where those controls are available.
+              For details, review{' '}
+              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer"
+                className="font-semibold text-[#2563EB] underline underline-offset-4">
+                Google&apos;s Privacy Policy
+              </a>{' '}and{' '}
+              <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure"
+                target="_blank" rel="noopener noreferrer"
+                className="font-semibold text-[#2563EB] underline underline-offset-4">
+                Google&apos;s Mobile Ads data disclosure
+              </a>.
+            </p>
+            <p>
+              Kaptora does not sell your recordings or locally stored media. If you use Android&apos;s
+              share or export feature, the selected file is sent to the app or destination you choose.
+              Where required, the app will request and respect advertising consent choices before
+              requesting ads.
             </p>
           </section>
 
           <section className="space-y-3" dir="ltr">
             <h2 className="text-xl font-bold tracking-tight text-[#172554]">
-              3. Permissions Explained
+              4. Permissions Explained
             </h2>
             <ul className="list-disc space-y-3 pl-5">
               <li>
@@ -195,6 +238,16 @@ export function PrivacyPolicyPage({
                 brush tools.
               </li>
               <li>
+                <strong className="text-[#172554]">Camera (CAMERA):</strong>{' '}
+                Optional. Used only when you enable the Facecam feature. Camera footage is saved
+                as part of your recording and is not uploaded to Kaptora servers.
+              </li>
+              <li>
+                <strong className="text-[#172554]">Internet (INTERNET):</strong>{' '}
+                Used to load banner advertisements through Google Mobile Ads and communicate with
+                Google&apos;s advertising services.
+              </li>
+              <li>
                 <strong className="text-[#172554]">Zero Broad Storage Permissions:</strong>{' '}
                 Recordings save via Android MediaStore to{' '}
                 <code className="rounded bg-[#F7F9FF] px-1.5 py-0.5 font-mono text-xs text-[#172554]">
@@ -211,7 +264,7 @@ export function PrivacyPolicyPage({
 
           <section className="space-y-2" dir="ltr">
             <h2 className="text-xl font-bold tracking-tight text-[#172554]">
-              4. Data Retention &amp; Deletion
+              5. Data Retention &amp; Deletion
             </h2>
             <p>
               You maintain full control over your files. You can delete individual recordings in
@@ -222,16 +275,18 @@ export function PrivacyPolicyPage({
 
           <section className="space-y-2" dir="ltr">
             <h2 className="text-xl font-bold tracking-tight text-[#172554]">
-              5. Children&apos;s Privacy
+              6. Children&apos;s Privacy
             </h2>
             <p>
-              Kaptora does not collect any personal information from anyone, including children
-              under 13.
+              Kaptora is not designed specifically for children. If you are a parent or guardian
+              and believe a child has provided personal information through an advertising feature,
+              please contact us. Advertising treatment and consent settings must be configured
+              according to the app&apos;s declared target audience and applicable laws.
             </p>
           </section>
 
           <section className="space-y-2" dir="ltr">
-            <h2 className="text-xl font-bold tracking-tight text-[#172554]">6. Contact Us</h2>
+            <h2 className="text-xl font-bold tracking-tight text-[#172554]">7. Contact Us</h2>
             <p>
               If you have questions about this Privacy Policy, email us at{' '}
               <a
@@ -260,7 +315,7 @@ export function PrivacyPolicyPage({
               سياسة الخصوصية — كابتورا (Kaptora)
             </h2>
             <p className="text-sm font-semibold text-[#7029E8]">
-              تاريخ السريان: 24 ديسمبر 2026 · للتواصل:{' '}
+              تاريخ السريان: 25 ديسمبر 2026 · للتواصل:{' '}
               <span dir="ltr" className="font-mono">
                 {SUPPORT_EMAIL}
               </span>
@@ -284,12 +339,26 @@ export function PrivacyPolicyPage({
               ).
             </p>
             <p>
-              لا يجمع التطبيق أي بيانات شخصية، ولا يشارك أي معلومات مع أطراف خارجية، ولا يحتوي على
-              إعلانات أو أدوات تتبع أو تحليلات.
+              يعرض التطبيق إعلانات بانر باستخدام Google AdMob. قد تجمع Google وتشارك عنوان IP
+              الخاص بالجهاز، والذي يمكن استخدامه لتقدير الموقع العام، وتفاعلات الاستخدام مثل فتح
+              التطبيق والنقرات ومشاهدات الإعلانات، وبيانات التشخيص والأداء، ومعرّفات الجهاز والإعلانات
+              مثل Android Advertising ID وApp Set ID. تُستخدم هذه البيانات لتقديم الإعلانات وقياسها
+              والتحليلات ومنع الاحتيال وحماية الخدمات. وتوضح Google أن البيانات التي يجمعها SDK
+              تُشفّر أثناء النقل باستخدام TLS. يمكنك مراجعة
+              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer"
+                className="font-semibold text-[#2563EB] underline underline-offset-4">سياسة خصوصية Google</a>
+              و
+              <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure"
+                target="_blank" rel="noopener noreferrer"
+                className="font-semibold text-[#2563EB] underline underline-offset-4">إفصاح Google Mobile Ads عن البيانات</a>.
+              لا يرفع Kaptora تسجيلات الشاشة أو الصور أو ملفات الصوت والفيديو إلى خوادمه؛ وتبقى هذه
+              الملفات محلياً على جهازك ما لم تختر مشاركتها أو تصديرها إلى تطبيق آخر.
             </p>
             <p>
-              جميع الصلاحيات (الميكروفون، الإشعارات، والأيقونة العائمة) اختيارية تماماً ولا تُطلب إلا
-              عند استخدام الميزة المرتبطة بها.
+              تُستخدم صلاحيات تسجيل الشاشة والميكروفون والكاميرا والإشعارات والظهور فوق التطبيقات
+              وفق الميزة التي تختار تشغيلها. ويُستخدم اتصال الإنترنت لتحميل إعلانات AdMob. يمكنك
+              التحكم في معرّف الإعلانات من إعدادات الخصوصية في Android، كما قد تختلف الإعلانات
+              المخصصة وخيارات الموافقة حسب بلدك وإعدادات جهازك.
             </p>
           </section>
 
