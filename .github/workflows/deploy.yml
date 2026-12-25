@@ -1,3 +1,4 @@
+
 name: Deploy to GitHub Pages
 
 on:
@@ -31,6 +32,14 @@ jobs:
 
       - name: Build static site
         run: npm run build
+
+      - name: Copy AdMob app-ads.txt
+        run: cp app-ads.txt dist/app-ads.txt
+
+      - name: Verify app-ads.txt
+        run: |
+          test -f dist/app-ads.txt
+          cat dist/app-ads.txt
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
